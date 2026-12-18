@@ -1,0 +1,1009 @@
+<!doctype html>
+<html lang="en" data-color="midnight"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Hari Gowri Gari — Java Full Stack Developer and QA Automation Tester. Creator of TestPilot AI and HireTrack AI, built with Spring Boot, Spring AI, React and MySQL, tested with Selenium, TestNG, Postman and REST Assured.">
+<title>Hari Gowri Gari — Java Full Stack & QA Automation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.2/anime.min.js"></script>
+<style>
+:root{color-scheme:light dark;--bg:#edf1f8;--bg2:#e2e9f6;--surface:#ffffff;--surface2:#f4f7fc;--ink:#0a1526;--muted:#4b5b74;--line:#cfdbec;--teal:#047a7d;--blue:#1d5fd6;--violet:#6a3fd4;--pink:#c81e6d;--amber:#b45309;--grad:linear-gradient(95deg,#047a7d,#1d5fd6 50%,#6a3fd4 82%,#c81e6d);--chip:#e6edf9;--shadow:0 22px 55px rgba(18,42,90,.15);--r:22px}
+@media(prefers-color-scheme:dark){:root{--bg:#050a16;--bg2:#0a1224;--surface:#0c1730;--surface2:#0a1428;--ink:#eef3ff;--muted:#a7b8d2;--line:#1e3055;--teal:#2dd4bf;--blue:#7aa7ff;--violet:#b79cff;--pink:#f9a8d4;--amber:#fbbf24;--chip:#15264a;--shadow:0 22px 55px rgba(0,0,0,.55)}}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:Manrope,system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,var(--bg),var(--bg2));overflow-x:hidden;padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px))}
+::selection{background:#1d5fd6;color:#fff}a{color:inherit}button{font:inherit;cursor:pointer;min-height:44px}
+:focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:6px}
+#progress{position:fixed;top:0;left:0;height:4px;width:0;background:var(--grad);z-index:90}
+#bgCanvas{position:fixed;inset:0;z-index:-2;opacity:.7;pointer-events:none}
+.orb{position:fixed;border-radius:50%;filter:blur(75px);z-index:-1;pointer-events:none}
+.orb1{width:520px;height:520px;background:rgba(45,212,191,.26);top:-190px;right:-130px}
+.orb2{width:460px;height:460px;background:rgba(106,63,212,.24);top:42%;left:-230px}
+.orb3{width:380px;height:380px;background:rgba(200,30,109,.16);bottom:-170px;right:6%}
+.wrap{width:min(1180px,100% - 40px);margin:auto}
+header{position:sticky;top:0;z-index:60;backdrop-filter:blur(16px);background:color-mix(in srgb,var(--bg) 84%,transparent);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:16px;padding:11px 0}
+.brand{display:flex;gap:11px;align-items:center;text-decoration:none;font-family:"Bricolage Grotesque",sans-serif;font-weight:800;font-size:17px}
+.brand img{width:44px;height:44px;border-radius:13px;object-fit:cover;border:2px solid var(--teal);box-shadow:var(--shadow)}
+.brand small{display:block;font-family:"JetBrains Mono",monospace;font-size:9.5px;color:var(--muted);letter-spacing:.07em;font-weight:500}
+.nav nav{margin-left:auto;display:flex;gap:2px}
+.nav nav a{text-decoration:none;font-weight:700;font-size:14px;padding:12px;color:var(--muted);border-radius:10px}
+.nav nav a:hover{background:var(--chip);color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;padding:13px 22px;border-radius:14px;border:1px solid transparent;min-height:48px;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-3px)}
+.btn-p{background:var(--grad);color:#fff;box-shadow:0 14px 32px rgba(29,95,214,.35)}
+.btn-g{background:var(--surface);border-color:var(--line);color:var(--ink)}
+.nav .btn{padding:10px 18px;min-height:44px}
+/* ---------- hero ---------- */
+.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:56px;align-items:center;padding:72px 0 58px}
+.pill{display:inline-flex;gap:9px;align-items:center;background:var(--surface);border:1px solid var(--line);padding:9px 15px;border-radius:999px;font-weight:800;font-size:13px;box-shadow:var(--shadow)}
+.dot{width:9px;height:9px;border-radius:50%;background:#16a34a;flex:none;animation:pulse 2s infinite}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgba(22,163,74,0)}100%{box-shadow:0 0 0 0 rgba(22,163,74,0)}}
+h1{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(48px,7vw,82px);line-height:.97;letter-spacing:-.02em;margin:24px 0 12px}
+.grad{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;background-size:200% 100%;animation:gradmove 6s linear infinite}
+@keyframes gradmove{to{background-position:200% 0}}
+.role{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(21px,3vw,30px);font-weight:700;min-height:2.7em;margin:0}
+.typed{color:var(--teal)}
+.caret{display:inline-block;width:3px;height:1em;background:var(--teal);vertical-align:-.12em;margin-left:2px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.lede{color:var(--muted);font-size:17.5px;line-height:1.72;max-width:58ch;margin:14px 0 0}
+.lede strong{color:var(--ink)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.social{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.social a{text-decoration:none;font-weight:800;font-size:14px;padding:11px 16px;border:1px solid var(--line);border-radius:12px;background:var(--surface);transition:transform .2s,border-color .2s}
+.social a:hover{transform:translateY(-3px);border-color:var(--teal)}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:22px;color:var(--muted);font-weight:700;font-size:14px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:30px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px 10px;box-shadow:var(--shadow);text-align:center}
+.stat b{font-family:"Bricolage Grotesque",sans-serif;font-size:29px;display:block;background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.stat span{font-size:11.5px;color:var(--muted);font-weight:700;line-height:1.35;display:block;margin-top:2px}
+/* photo card */
+.photo-wrap{position:relative;max-width:460px;width:100%;margin:auto}
+.ring{position:absolute;inset:-14px;border-radius:36px;background:conic-gradient(from var(--a,0deg),#2dd4bf,#3b82f6,#a855f7,#ec4899,#f59e0b,#2dd4bf);filter:blur(2px);opacity:.85;animation:spinring 7s linear infinite}
+@property --a{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes spinring{to{--a:360deg}}
+.photo-card{position:relative;border-radius:30px;overflow:hidden;box-shadow:0 36px 85px rgba(5,15,40,.45);border:1px solid var(--line);background:var(--surface)}
+.photo-card img{display:block;width:100%;aspect-ratio:1/1.02;object-fit:cover;object-position:top center}
+.photo-cap{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(6,14,30,.78);backdrop-filter:blur(10px);color:#fff;border:1px solid rgba(255,255,255,.22);border-radius:16px;padding:13px 16px;display:flex;align-items:center;gap:12px}
+.photo-cap b{font-family:"Bricolage Grotesque",sans-serif;font-size:16px;display:block}
+.photo-cap small{color:#bcd0f2;font-weight:600;font-size:12px}
+.photo-cap .open{margin-left:auto;background:#16a34a;color:#fff;font-weight:800;font-size:11.5px;padding:7px 11px;border-radius:999px;white-space:nowrap}
+.float-chip{position:absolute;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:10px 14px;font-weight:800;font-size:13px;box-shadow:var(--shadow);z-index:4;display:flex;gap:8px;align-items:center;white-space:nowrap}
+.float-chip i{width:9px;height:9px;border-radius:3px;flex:none}
+.fc1{top:16px;left:-26px}.fc2{top:44%;right:-30px}.fc3{bottom:86px;left:-34px}
+.shape{position:absolute;z-index:3;pointer-events:none}
+.s-ring{width:52px;height:52px;border:5px solid #2dd4bf;border-radius:50%;top:-34px;right:16%}
+.s-tri{width:0;height:0;border-left:20px solid transparent;border-right:20px solid transparent;border-bottom:35px solid #f59e0b;bottom:-16px;right:-6px}
+.s-sq{width:32px;height:32px;background:#c81e6d;border-radius:8px;top:-22px;left:6%}
+/* marquee */
+.marquee{border-block:1px solid var(--line);background:var(--surface);overflow:hidden;padding:15px 0}
+.track{display:flex;width:max-content;animation:scroll 30s linear infinite}
+.marquee:hover .track{animation-play-state:paused}
+.track span{font-family:"Bricolage Grotesque",sans-serif;font-weight:700;padding:0 20px;white-space:nowrap;color:var(--muted)}
+.track b{color:var(--teal)}
+@keyframes scroll{to{transform:translateX(-50%)}}
+section{padding:84px 0 10px;scroll-margin-top:88px}
+.eyebrow{font-family:"JetBrains Mono",monospace;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0}
+h2{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(32px,4.6vw,48px);letter-spacing:-.02em;line-height:1.08;margin:10px 0 12px}
+.sub{color:var(--muted);font-size:16.5px;line-height:1.68;max-width:74ch;margin:0}
+.reveal{opacity:1}
+/* pillars */
+.pillars{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:38px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:var(--shadow)}
+.card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:23px;margin:16px 0 10px}
+.card p{color:var(--muted);line-height:1.68;margin:0}
+.icon{width:54px;height:54px;border-radius:16px;background:var(--chip);display:grid;place-items:center;color:var(--teal)}
+.icon svg{width:27px;height:27px}
+.check{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:10px;font-weight:700;font-size:14.5px}
+.check li:before{content:"✓ ";color:var(--teal);font-weight:900}
+/* skills */
+.filters{display:flex;flex-wrap:wrap;gap:10px;margin:32px 0 22px}
+.fbtn{border:1px solid var(--line);background:var(--surface);color:var(--muted);font-weight:800;padding:11px 19px;border-radius:999px;transition:transform .2s}
+.fbtn:hover{transform:translateY(-2px)}
+.fbtn.active{background:var(--grad);color:#fff;border-color:transparent}
+.skill-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.skill{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+.skill:hover{transform:translateY(-6px) rotate(-.4deg);border-color:var(--teal)}
+.skill.hide{display:none}
+.skill h3{font-family:"Bricolage Grotesque",sans-serif;margin:14px 0 6px;font-size:19px}
+.skill p{color:var(--muted);font-size:14px;line-height:1.6;margin:0}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.tag{font-size:12.5px;font-weight:800;background:var(--chip);border:1px solid var(--line);padding:6px 11px;border-radius:999px}
+.tag.hot{color:var(--teal);border-color:color-mix(in srgb,var(--teal) 55%,var(--line))}
+.bars{margin-top:34px;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:30px;box-shadow:var(--shadow)}
+.bars h3{font-family:"Bricolage Grotesque",sans-serif;margin:0 0 20px}
+.bar-row{display:grid;grid-template-columns:190px 1fr 48px;gap:14px;align-items:center;margin:14px 0;font-weight:700;font-size:14px}
+.bar{height:11px;background:var(--chip);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--grad);border-radius:999px}
+/* projects */
+.project{display:grid;grid-template-columns:1fr 1fr;background:var(--surface);border:1px solid var(--line);border-radius:28px;overflow:hidden;box-shadow:var(--shadow);margin-top:34px;transform-style:preserve-3d;will-change:transform}
+.project.flip .visual{order:2}
+.visual{padding:38px;display:grid;place-items:center;min-height:420px;position:relative;overflow:hidden;color:#fff}
+.v-test{background:linear-gradient(150deg,#045e52,#0b3b5e 58%,#2e2a7a)}
+.v-hire{background:linear-gradient(150deg,#7c2d12,#7a1746 55%,#2e2a7a)}
+.visual:before,.visual:after{content:"";position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.2)}
+.visual:before{width:340px;height:340px;top:-140px;right:-90px}
+.visual:after{width:220px;height:220px;bottom:-100px;left:-60px}
+.mock{width:min(360px,100%);background:#fff;color:#12203a;border-radius:20px;padding:19px;box-shadow:0 28px 60px rgba(0,0,0,.38);position:relative;z-index:1}
+.mock-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:13px}
+.mock-head b{font-family:"Bricolage Grotesque",sans-serif}
+.pill-sm{background:#eef4ff;color:#1d5fd6;font-weight:900;font-size:11.5px;padding:6px 10px;border-radius:999px;white-space:nowrap}
+.search{background:#f1f5f9;border-radius:10px;padding:10px 13px;font-size:12.5px;color:#5b6b82;margin-bottom:12px}
+.row{display:flex;gap:11px;align-items:center;padding:10px 0;border-top:1px solid #eef2f7}
+.thumb{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;flex:none;font-family:"JetBrains Mono",monospace;font-weight:700;font-size:13px}
+.row b{font-size:13.5px;display:block}.row small{color:#64748b}
+.price{margin-left:auto;font-weight:900;font-size:13px;white-space:nowrap}
+.mock-btn{margin-top:14px;background:var(--grad);color:#fff;text-align:center;font-weight:900;padding:12px;border-radius:12px;font-size:13.5px}
+.mini-bars{display:grid;gap:8px;margin:12px 0}
+.mini-bars i{display:block;height:9px;border-radius:99px;background:linear-gradient(90deg,#2dd4bf,#3b82f6)}
+.kanban{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:12px 0}
+.kanban div{background:#f1f5f9;border-radius:11px;padding:10px;font-size:11px;font-weight:800}
+.kanban span{display:block;background:#fff;border-radius:7px;padding:7px;margin-top:7px;font-weight:700;line-height:1.35}
+.body{padding:38px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:11.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:700;margin:0}
+.body h3{font-family:"Bricolage Grotesque",sans-serif;font-size:32px;letter-spacing:-.02em;margin:9px 0 12px}
+.new-badge{display:inline-block;background:linear-gradient(90deg,#c81e6d,#6a3fd4);color:#fff;font-size:11px;font-weight:900;letter-spacing:.08em;padding:5px 10px;border-radius:999px;margin-left:9px;vertical-align:middle;font-family:Manrope,sans-serif}
+.body>p{color:var(--muted);line-height:1.72;margin:0}
+.body>p strong{color:var(--ink)}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:22px 0 4px}
+.metric{background:var(--surface2);border:1px solid var(--line);border-radius:15px;padding:14px 10px;text-align:center}
+.metric b{font-family:"Bricolage Grotesque",sans-serif;font-size:23px;display:block;color:var(--teal)}
+.metric span{font-size:11px;color:var(--muted);font-weight:700;line-height:1.35;display:block;margin-top:2px}
+.feat{list-style:none;padding:0;margin:20px 0;display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.feat li{font-size:14px;font-weight:700;line-height:1.45}
+.feat li:before{content:"▸ ";color:var(--teal);font-weight:900}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:20px;font-family:"JetBrains Mono",monospace;font-size:11.5px;font-weight:700}
+.flow span{background:var(--chip);border:1px solid var(--line);padding:7px 11px;border-radius:9px}
+.flow i{color:var(--teal);font-style:normal}
+.note{color:var(--muted);font-size:13.5px;font-weight:700;margin-top:20px;line-height:1.6}
+/* journey */
+.timeline{margin-top:40px;position:relative;padding-left:36px}
+.timeline:before{content:"";position:absolute;left:11px;top:8px;bottom:8px;width:3px;background:var(--grad);border-radius:3px}
+.t-item{position:relative;padding-bottom:30px}
+.t-item:last-child{padding-bottom:4px}
+.t-item:before{content:"";position:absolute;left:-33px;top:8px;width:17px;height:17px;border-radius:50%;background:var(--surface);border:4px solid var(--teal);box-shadow:0 0 0 6px color-mix(in srgb,var(--teal) 18%,transparent)}
+.t-item.edu:before{border-color:var(--violet)}
+.when{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--teal);letter-spacing:.08em;text-transform:uppercase;font-weight:700;margin:0}
+.t-card h3{font-family:"Bricolage Grotesque",sans-serif;font-size:23px;margin:8px 0 4px}
+.org{font-weight:800;color:var(--muted)}
+.test-types{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.test-types span{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:13px 18px;font-weight:800;box-shadow:var(--shadow);transition:transform .2s,color .2s,border-color .2s}
+.test-types span:hover{transform:translateY(-4px) rotate(-1deg);color:var(--violet);border-color:var(--violet)}
+/* contact */
+.contact{margin-top:38px;border-radius:30px;padding:clamp(30px,5vw,56px);color:#fff;background:linear-gradient(130deg,#045e66,#1d4ed8 55%,#5b21b6 85%,#9d174d);box-shadow:0 32px 75px rgba(29,78,216,.38);position:relative;overflow:hidden}
+.contact h2{color:#fff}
+.contact p{color:rgba(255,255,255,.92);line-height:1.72;max-width:66ch}
+.c-head{display:flex;gap:22px;align-items:center;flex-wrap:wrap}
+.c-head img{width:92px;height:92px;border-radius:24px;object-fit:cover;object-position:top center;border:3px solid rgba(255,255,255,.65)}
+.c-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.btn-w{background:#fff;color:#1d3fae}
+.btn-o{background:rgba(255,255,255,.13);color:#fff;border-color:rgba(255,255,255,.45)}
+.c-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:32px}
+.c-grid a{background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.3);border-radius:16px;padding:18px;text-decoration:none;transition:transform .2s}
+.c-grid a:hover{transform:translateY(-4px)}
+.c-grid small{display:block;font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.13em;text-transform:uppercase;opacity:.85;margin-bottom:6px}
+.c-grid b{font-size:14px;word-break:break-word}
+footer{padding:52px 0 42px;color:var(--muted);font-size:14px}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;border-top:1px solid var(--line);padding-top:26px}
+#toast{position:fixed;left:50%;bottom:calc(22px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));transform:translate(-50%,80px);background:var(--ink);color:var(--bg);font-weight:800;padding:14px 22px;border-radius:14px;opacity:0;transition:.35s;z-index:95;pointer-events:none;max-width:calc(100% - 32px);text-align:center}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+#toTop{position:fixed;right:18px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));width:48px;height:48px;border-radius:15px;border:1px solid var(--line);background:var(--surface);color:var(--ink);box-shadow:var(--shadow);display:none;z-index:70;font-size:18px}
+#toTop.show{display:block}
+@media(max-width:1020px){.fc1{left:-6px}.fc2{right:-6px}.fc3{left:-6px}}
+@media(max-width:940px){
+.hero{grid-template-columns:1fr;gap:58px;padding-top:50px}
+.photo-wrap{max-width:440px}
+.skill-grid{grid-template-columns:1fr 1fr}
+.project{grid-template-columns:1fr}.project.flip .visual{order:0}
+.c-grid{grid-template-columns:1fr}}
+@media(max-width:640px){
+.wrap{width:calc(100% - 32px)}
+.nav nav{display:none}.brand small{display:none}
+section{padding-top:62px}
+.pillars,.skill-grid{grid-template-columns:1fr}
+.feat{grid-template-columns:1fr}
+.body{padding:28px 23px}
+.visual{padding:30px 18px;min-height:0}
+.stats{grid-template-columns:1fr 1fr}
+.metrics{grid-template-columns:1fr 1fr 1fr}
+.metric b{font-size:19px}
+.bar-row{grid-template-columns:118px 1fr 42px}
+.cta .btn{flex:1}
+.fc2{display:none}
+.fc1{top:10px;left:4px}.fc3{bottom:96px;left:4px}
+.role{min-height:0}
+.c-head img{width:72px;height:72px}}
+@media(prefers-reduced-motion:reduce){
+html{scroll-behavior:auto}
+*,*:before,*:after{animation-duration:.001s!important;animation-iteration-count:1!important;transition-duration:.001s!important}
+.track{animation:none;flex-wrap:wrap;width:auto}
+.reveal{opacity:1}}
+
+/* ===== themes: 6 colours x dark/light ===== */
+:root[data-mode="light"]{color-scheme:light;--bg:#edf1f8;--bg2:#e2e9f6;--surface:#ffffff;--surface2:#f4f7fc;--ink:#0a1526;--muted:#4b5b74;--line:#cfdbec;--chip:#e6edf9;--shadow:0 22px 55px rgba(18,42,90,.15)}
+:root[data-mode="dark"]{color-scheme:dark;--bg:#050a16;--bg2:#0a1224;--surface:#0c1730;--surface2:#0a1428;--ink:#eef3ff;--muted:#a7b8d2;--line:#1e3055;--chip:#15264a;--shadow:0 22px 55px rgba(0,0,0,.55)}
+:root[data-color="midnight"]{--teal:#1d5fd6;--blue:#1d5fd6;--violet:#6a3fd4;--pink:#c81e6d;--grad:linear-gradient(95deg,#0ea5e9,#1d5fd6 50%,#6a3fd4 82%,#c81e6d)}
+:root[data-color="emerald"]{--teal:#047857;--blue:#059669;--violet:#0f766e;--pink:#65a30d;--grad:linear-gradient(95deg,#059669,#0d9488 55%,#65a30d)}
+:root[data-color="purple"]{--teal:#7c3aed;--blue:#6a3fd4;--violet:#9333ea;--pink:#c026d3;--grad:linear-gradient(95deg,#6a3fd4,#9333ea 55%,#c026d3)}
+:root[data-color="sunset"]{--teal:#c2410c;--blue:#ea580c;--violet:#b45309;--pink:#be123c;--grad:linear-gradient(95deg,#f59e0b,#ea580c 55%,#be123c)}
+:root[data-color="rose"]{--teal:#be123c;--blue:#e11d48;--violet:#a21caf;--pink:#db2777;--grad:linear-gradient(95deg,#e11d48,#db2777 55%,#a21caf)}
+:root[data-color="teal"]{--teal:#047a7d;--blue:#0891b2;--violet:#1d5fd6;--pink:#0d9488;--grad:linear-gradient(95deg,#2dd4bf,#0891b2 55%,#1d5fd6)}
+@media(prefers-color-scheme:dark){
+:root:not([data-mode="light"])[data-color="midnight"]{--teal:#7aa7ff;--blue:#7aa7ff;--violet:#b79cff;--pink:#f9a8d4}
+:root:not([data-mode="light"])[data-color="emerald"]{--teal:#34d399;--blue:#6ee7b7;--violet:#5eead4;--pink:#bef264}
+:root:not([data-mode="light"])[data-color="purple"]{--teal:#c4b5fd;--blue:#b79cff;--violet:#d8b4fe;--pink:#f0abfc}
+:root:not([data-mode="light"])[data-color="sunset"]{--teal:#fdba74;--blue:#fb923c;--violet:#fcd34d;--pink:#fda4af}
+:root:not([data-mode="light"])[data-color="rose"]{--teal:#fda4af;--blue:#fb7185;--violet:#f0abfc;--pink:#f9a8d4}
+:root:not([data-mode="light"])[data-color="teal"]{--teal:#2dd4bf;--blue:#67e8f9;--violet:#7aa7ff;--pink:#5eead4}}
+:root[data-mode="dark"][data-color="midnight"]{--teal:#7aa7ff;--blue:#7aa7ff;--violet:#b79cff;--pink:#f9a8d4}
+:root[data-mode="dark"][data-color="emerald"]{--teal:#34d399;--blue:#6ee7b7;--violet:#5eead4;--pink:#bef264}
+:root[data-mode="dark"][data-color="purple"]{--teal:#c4b5fd;--blue:#b79cff;--violet:#d8b4fe;--pink:#f0abfc}
+:root[data-mode="dark"][data-color="sunset"]{--teal:#fdba74;--blue:#fb923c;--violet:#fcd34d;--pink:#fda4af}
+:root[data-mode="dark"][data-color="rose"]{--teal:#fda4af;--blue:#fb7185;--violet:#f0abfc;--pink:#f9a8d4}
+:root[data-mode="dark"][data-color="teal"]{--teal:#2dd4bf;--blue:#67e8f9;--violet:#7aa7ff;--pink:#5eead4}
+body{transition:background .4s,color .4s}
+.orb1{background:color-mix(in srgb,var(--teal) 30%,transparent)}
+.orb2{background:color-mix(in srgb,var(--violet) 28%,transparent)}
+.orb3{background:color-mix(in srgb,var(--pink) 22%,transparent)}
+.contact{background:var(--grad)}
+/* theme picker + mobile menu */
+.icon-btn{width:46px;height:46px;border-radius:13px;border:1px solid var(--line);background:var(--surface);color:var(--ink);display:grid;place-items:center;flex:none}
+.icon-btn svg{width:21px;height:21px}
+#menuBtn{display:none}
+.theme-wrap{position:relative;margin-left:8px}
+.theme-panel{position:absolute;right:0;top:calc(100% + 10px);width:264px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:16px;z-index:80}
+.theme-panel[hidden]{display:none}
+.theme-panel h3{margin:0 0 4px;font-family:"Bricolage Grotesque",sans-serif;font-size:16px}
+.theme-panel p{margin:0 0 12px;color:var(--muted);font-size:12.5px;font-weight:600}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+.swatch{border:2px solid var(--line);background:var(--surface2);border-radius:13px;padding:9px 4px 7px;font-size:11px;font-weight:800;color:var(--ink);display:grid;justify-items:center;gap:6px;min-height:64px}
+.swatch i{width:26px;height:26px;border-radius:50%;display:block}
+.swatch.active{border-color:var(--teal);box-shadow:0 0 0 2px color-mix(in srgb,var(--teal) 35%,transparent)}
+.mode-row{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.mode-btn{border:1px solid var(--line);background:var(--surface2);color:var(--ink);font-weight:800;border-radius:12px;padding:11px}
+.mode-btn.active{background:var(--grad);color:#fff;border-color:transparent}
+.mobile-nav{display:none}
+/* ===== resume intro ===== */
+#intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;padding:18px}
+#intro.gone{display:none}
+.intro-bg{position:absolute;top:0;bottom:0;width:50.5%;background:linear-gradient(160deg,#050a16,#0b1b3a 60%,#123);transition:transform 1.15s cubic-bezier(.7,0,.2,1)}
+.intro-bg.l{left:0}.intro-bg.r{right:0}
+#intro.open .intro-bg.l{transform:translateX(-102%)}
+#intro.open .intro-bg.r{transform:translateX(102%)}
+.intro-stage{position:relative;width:min(700px,94vw);height:min(86dvh,880px);z-index:2}
+.resume-copy{position:absolute;inset:0;background:#fff;color:#111;border-radius:8px;box-shadow:0 40px 90px rgba(0,0,0,.55);padding:clamp(16px,3.4vw,34px) clamp(18px,4vw,42px);overflow:hidden;transition:transform 1.15s cubic-bezier(.7,0,.2,1),opacity 1.15s;font-family:Georgia,"Times New Roman",serif}
+.resume-copy.l{clip-path:inset(0 49.8% 0 0)}
+.resume-copy.r{clip-path:inset(0 0 0 49.8%)}
+#intro.open .resume-copy.l{transform:translateX(-112%) rotate(-3deg);opacity:.15}
+#intro.open .resume-copy.r{transform:translateX(112%) rotate(3deg);opacity:.15}
+.resume-copy h2{font-size:clamp(24px,4.6vw,36px);text-align:center;margin:0;color:#000;letter-spacing:0}
+.r-contact{text-align:center;font-size:clamp(10px,1.9vw,12.5px);margin:7px 0 4px;color:#222;word-break:break-word}
+.resume-copy h3{font-size:clamp(12px,2.2vw,15px);letter-spacing:.12em;border-bottom:1.6px solid #111;padding-bottom:3px;margin:clamp(9px,1.8vh,16px) 0 6px;color:#000;font-family:Georgia,serif}
+.resume-copy p,.resume-copy li{font-size:clamp(10.5px,2vw,13px);line-height:1.5;margin:0}
+.resume-copy ul{margin:3px 0 0;padding-left:17px}
+.resume-copy .r-proj{font-weight:700;margin-top:7px}
+.r-seam{position:absolute;left:50%;top:0;bottom:0;width:2px;background:linear-gradient(180deg,transparent,#f59e0b,#ec4899,transparent);z-index:3;transform:translateX(-50%);transition:opacity .3s}
+#intro.open .r-seam{opacity:0}
+.intro-actions{position:absolute;left:0;right:0;bottom:max(20px,env(safe-area-inset-bottom,0px));z-index:4;display:flex;gap:12px;justify-content:center;flex-wrap:wrap;padding:0 16px;transition:opacity .35s}
+#intro.open .intro-actions{opacity:0;pointer-events:none}
+.intro-actions .btn{box-shadow:0 16px 38px rgba(0,0,0,.45)}
+.intro-hint{position:absolute;top:max(16px,env(safe-area-inset-top,0px));left:0;right:0;text-align:center;color:#dbeafe;font-weight:800;font-size:13px;letter-spacing:.06em;z-index:4;transition:opacity .35s;padding:0 16px}
+#intro.open .intro-hint{opacity:0}
+/* services / achievements / form / modal */
+.svc-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-top:36px}
+.svc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:26px;box-shadow:var(--shadow);transition:transform .3s,border-color .3s}
+.svc:hover{transform:translateY(-6px);border-color:var(--teal)}
+.svc h3{font-family:"Bricolage Grotesque",sans-serif;font-size:19px;margin:14px 0 8px}
+.svc p{color:var(--muted);font-size:14px;line-height:1.65;margin:0}
+.achieve{margin-top:38px;background:var(--grad);color:#fff;border-radius:26px;padding:34px clamp(20px,4vw,44px);display:grid;grid-template-columns:repeat(4,1fr);gap:20px;box-shadow:var(--shadow);text-align:center}
+.achieve b{font-family:"Bricolage Grotesque",sans-serif;font-size:clamp(28px,4vw,42px);display:block}
+.achieve span{font-size:13px;font-weight:700;opacity:.94;line-height:1.4;display:block}
+.c-form{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:30px}
+.c-form label{font-weight:800;font-size:13px;display:grid;gap:7px;color:#fff}
+.c-form .full{grid-column:1/-1}
+.c-form input,.c-form textarea{font:inherit;font-weight:600;border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:13px;padding:13px 15px;width:100%}
+.c-form input::placeholder,.c-form textarea::placeholder{color:rgba(255,255,255,.75)}
+dialog#projModal{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:26px;padding:0;width:min(680px,calc(100% - 32px));max-height:88dvh;box-shadow:0 40px 100px rgba(0,0,0,.5)}
+dialog#projModal::backdrop{background:rgba(3,8,20,.68);backdrop-filter:blur(5px)}
+.modal-in{padding:clamp(24px,4vw,38px);overflow:auto;max-height:88dvh}
+.modal-in h3{font-family:"Bricolage Grotesque",sans-serif;font-size:30px;margin:8px 0 10px}
+.modal-in p{color:var(--muted);line-height:1.7}
+.modal-close{float:right}
+@media(max-width:940px){.svc-grid{grid-template-columns:1fr 1fr}.achieve{grid-template-columns:1fr 1fr}}
+@media(max-width:640px){
+#menuBtn{display:grid}
+.nav .btn{display:none}
+.theme-wrap{margin-left:auto}
+.mobile-nav{position:absolute;top:100%;left:16px;right:16px;background:var(--surface);border:1px solid var(--line);border-radius:18px;box-shadow:var(--shadow);padding:10px;z-index:75}
+.mobile-nav.open{display:grid}
+.mobile-nav a{text-decoration:none;font-weight:800;padding:13px 14px;border-radius:11px;color:var(--ink)}
+.mobile-nav a:hover{background:var(--chip)}
+.svc-grid{grid-template-columns:1fr}
+.c-form{grid-template-columns:1fr}
+.intro-stage{height:min(80dvh,880px)}
+.resume-copy .r-hide{display:none}}
+@media(prefers-reduced-motion:reduce){#intro{display:none}}
+</style>
+<noscript><style>.track{animation:none;flex-wrap:wrap;width:auto}#intro{display:none}</style></noscript>
+</head>
+<body>
+<div id="intro" role="dialog" aria-label="Resume of Hari Gowri Gari">
+<div class="intro-bg l"></div><div class="intro-bg r"></div>
+<p class="intro-hint">MY RESUME — OPENING MY PORTFOLIO…</p>
+<div class="intro-stage">
+<div class="resume-copy l" aria-hidden="true">
+<h2>Hari Gowri Gari</h2>
+<p class="r-contact">gowrigariaravind@gmail.com — LinkedIn — GitHub — Portfolio</p>
+<h3>SKILLS</h3>
+<p><b>Programming:</b> Core Java, JavaScript &nbsp;<b>Frontend:</b> HTML, CSS, React.js &nbsp;<b>Backend:</b> JDBC, JSP, Servlets, Hibernate, Spring Boot, Spring AI</p>
+<p><b>Database:</b> MySQL, SQL, CRUD &nbsp;<b>API:</b> REST APIs, JSON, JWT, Postman, REST Assured</p>
+<p><b>Testing:</b> Manual Testing, SDLC, STLC, Functional, Smoke, Sanity, Regression, Test Case Design, Bug Life Cycle</p>
+<p><b>Automation:</b> Selenium WebDriver with Java, TestNG, Page Object Model, Data-Driven Testing, Maven &nbsp;<b>Tools:</b> Agile, Scrum, Jira, Git, GitHub, Eclipse, VS Code, Tomcat</p>
+<h3>PROJECTS</h3>
+<p class="r-proj">TestPilot AI – AI-Powered Test Management &amp; Bug Tracking Platform</p>
+<ul><li>Java, Spring Boot, Spring AI, Hibernate, MySQL, React.js; JWT roles for Admin, QA Lead, Tester, Developer.</li>
+<li>Projects, test cases, defects, sprint board, QA analytics and Spring AI chatbot.</li>
+<li class="r-hide">85 manual test cases, 22 Selenium/TestNG methods, 36 REST Assured API tests.</li></ul>
+<p class="r-proj">HireTrack AI – AI-Powered Job Readiness &amp; Application Tracker</p>
+<ul><li>Job listings, application pipeline, walk-in tracker and resume skill-match scoring.</li>
+<li>Spring AI career assistant and timed mock tests with scoring and explanations.</li>
+<li class="r-hide">74 manual test cases; Selenium/TestNG/POM UI and REST Assured API automation.</li></ul>
+<h3>INTERNSHIP</h3>
+<p><b>TAP Academy</b> — <i>Full Stack Developer Intern</i></p>
+<p class="r-hide">Built full-stack Java applications with JDBC, Servlets, JSP, Hibernate, Spring Boot, REST APIs, HTML/CSS and MySQL following MVC architecture.</p>
+<h3>EDUCATION</h3>
+<p><b>B.Tech, Artificial Intelligence and Data Science</b> (2022–2026) — Annamacharya Institute of Technology and Sciences</p>
+<p>Intermediate — Sri Siddhartha Junior College</p>
+</div>
+<div class="resume-copy r">
+<h2>Hari Gowri Gari</h2>
+<p class="r-contact">gowrigariaravind@gmail.com — LinkedIn — GitHub — Portfolio</p>
+<h3>SKILLS</h3>
+<p><b>Programming:</b> Core Java, JavaScript &nbsp;<b>Frontend:</b> HTML, CSS, React.js &nbsp;<b>Backend:</b> JDBC, JSP, Servlets, Hibernate, Spring Boot, Spring AI</p>
+<p><b>Database:</b> MySQL, SQL, CRUD &nbsp;<b>API:</b> REST APIs, JSON, JWT, Postman, REST Assured</p>
+<p><b>Testing:</b> Manual Testing, SDLC, STLC, Functional, Smoke, Sanity, Regression, Test Case Design, Bug Life Cycle</p>
+<p><b>Automation:</b> Selenium WebDriver with Java, TestNG, Page Object Model, Data-Driven Testing, Maven &nbsp;<b>Tools:</b> Agile, Scrum, Jira, Git, GitHub, Eclipse, VS Code, Tomcat</p>
+<h3>PROJECTS</h3>
+<p class="r-proj">TestPilot AI – AI-Powered Test Management &amp; Bug Tracking Platform</p>
+<ul><li>Java, Spring Boot, Spring AI, Hibernate, MySQL, React.js; JWT roles for Admin, QA Lead, Tester, Developer.</li>
+<li>Projects, test cases, defects, sprint board, QA analytics and Spring AI chatbot.</li>
+<li class="r-hide">85 manual test cases, 22 Selenium/TestNG methods, 36 REST Assured API tests.</li></ul>
+<p class="r-proj">HireTrack AI – AI-Powered Job Readiness &amp; Application Tracker</p>
+<ul><li>Job listings, application pipeline, walk-in tracker and resume skill-match scoring.</li>
+<li>Spring AI career assistant and timed mock tests with scoring and explanations.</li>
+<li class="r-hide">74 manual test cases; Selenium/TestNG/POM UI and REST Assured API automation.</li></ul>
+<h3>INTERNSHIP</h3>
+<p><b>TAP Academy</b> — <i>Full Stack Developer Intern</i></p>
+<p class="r-hide">Built full-stack Java applications with JDBC, Servlets, JSP, Hibernate, Spring Boot, REST APIs, HTML/CSS and MySQL following MVC architecture.</p>
+<h3>EDUCATION</h3>
+<p><b>B.Tech, Artificial Intelligence and Data Science</b> (2022–2026) — Annamacharya Institute of Technology and Sciences</p>
+<p>Intermediate — Sri Siddhartha Junior College</p>
+</div>
+<div class="r-seam" aria-hidden="true"></div>
+</div>
+<div class="intro-actions">
+<button class="btn btn-p" id="openPortfolio" type="button">Open Portfolio →</button>
+<button class="btn btn-g" id="skipIntro" type="button">Skip Intro</button>
+</div>
+</div>
+
+<div id="progress"></div>
+<canvas id="bgCanvas" aria-hidden="true"></canvas>
+<div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div>
+
+<header><div class="wrap nav">
+<a class="brand" href="#top"><img src="assets/hari-gowri-gari.jpg" alt="Hari Gowri Gari"><span>Hari Gowri Gari<small>JAVA • SPRING AI • SELENIUM</small></span></a>
+<nav aria-label="Sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#education">Education</a><a href="#contact">Contact</a></nav>
+<div class="theme-wrap">
+<button class="icon-btn" id="themeBtn" type="button" aria-label="Choose theme colour, dark or light" aria-haspopup="true" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><circle cx="8.5" cy="10" r="1.3" fill="currentColor"/><circle cx="12" cy="7.5" r="1.3" fill="currentColor"/><circle cx="15.5" cy="10" r="1.3" fill="currentColor"/><path d="M12 21c4 0 9-2.5 9-9"/></svg></button>
+<div class="theme-panel" id="themePanel" hidden>
+<h3>Theme Colour</h3><p>Pick a colour, then dark or white.</p>
+<div class="swatches">
+<button class="swatch active" type="button" data-color="midnight"><i style="background:linear-gradient(135deg,#0ea5e9,#6a3fd4)"></i>Midnight</button>
+<button class="swatch" type="button" data-color="emerald"><i style="background:linear-gradient(135deg,#059669,#65a30d)"></i>Emerald</button>
+<button class="swatch" type="button" data-color="purple"><i style="background:linear-gradient(135deg,#6a3fd4,#c026d3)"></i>Royal</button>
+<button class="swatch" type="button" data-color="sunset"><i style="background:linear-gradient(135deg,#f59e0b,#be123c)"></i>Sunset</button>
+<button class="swatch" type="button" data-color="rose"><i style="background:linear-gradient(135deg,#e11d48,#a21caf)"></i>Rose</button>
+<button class="swatch" type="button" data-color="teal"><i style="background:linear-gradient(135deg,#2dd4bf,#1d5fd6)"></i>Teal</button>
+</div>
+<div class="mode-row">
+<button class="mode-btn" type="button" data-mode="dark">🌙 Dark</button>
+<button class="mode-btn" type="button" data-mode="light">☀️ White</button>
+</div>
+</div></div>
+<button class="icon-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><line x1="4" y1="7" x2="20" y2="7"/><line x1="4" y1="12" x2="20" y2="12"/><line x1="4" y1="17" x2="20" y2="17"/></svg></button>
+<a class="btn btn-p" href="mailto:gowrigariaravind@gmail.com">Hire Me</a>
+</div>
+<nav class="mobile-nav" id="mobileNav" aria-label="Mobile sections"><a href="#about">About</a><a href="#skills">Skills</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#journey">Journey</a><a href="#education">Education</a><a href="#contact">Contact</a><a href="mailto:gowrigariaravind@gmail.com">Hire Me ✉</a></nav>
+</header>
+
+<main id="top" class="wrap">
+<div class="hero">
+<div>
+<span class="pill hero-anim"><span class="dot"></span> Immediate joiner · Open to relocation</span>
+<h1 class="hero-anim">Hari<br><span class="grad">Gowri Gari</span></h1>
+<p class="role hero-anim">I build &amp; test as a<br><span class="typed" id="typed">Java Full Stack Developer</span><span class="caret" aria-hidden="true"></span></p>
+<p class="lede hero-anim">B.Tech graduate in <strong>Artificial Intelligence &amp; Data Science</strong> building advanced, AI-powered full-stack products with <strong>Core Java, Spring Boot, Spring AI, Hibernate, React.js and MySQL</strong> — and proving their quality with <strong>manual testing, Selenium WebDriver, TestNG, Page Object Model, Postman and REST Assured</strong>.</p>
+<div class="cta hero-anim"><a class="btn btn-p" href="#projects">Explore My 2 AI Projects ↓</a><a class="btn btn-g" href="#contact">Contact Me</a><button class="btn btn-g" id="viewResume" type="button">📄 View Resume</button></div>
+<div class="social hero-anim">
+<a href="https://www.linkedin.com/in/gowrigarihari3032/" target="_blank" rel="noopener">in&nbsp; LinkedIn ↗</a>
+<a href="https://github.com/hari3032" target="_blank" rel="noopener">&lt;/&gt; GitHub ↗</a>
+<a href="mailto:gowrigariaravind@gmail.com">✉ Email</a>
+</div>
+<div class="meta hero-anim"><span>◉ Bengaluru, India</span><span>◆ B.Tech AI &amp; Data Science, 2026</span><span>▲ Fresher · 0–2 yrs roles</span></div>
+<div class="stats hero-anim">
+<div class="stat"><b><span class="count" data-to="2">2</span></b><span>AI-Powered Projects</span></div>
+<div class="stat"><b><span class="count" data-to="159">159</span></b><span>Manual Test Cases Written</span></div>
+<div class="stat"><b><span class="count" data-to="58">58</span>+</b><span>Automated Tests (Selenium + API)</span></div>
+<div class="stat"><b><span class="count" data-to="9">9</span></b><span>Skill Groups, Build to Test</span></div>
+</div>
+</div>
+
+<div class="photo-wrap" id="photoWrap">
+<div class="ring" aria-hidden="true"></div>
+<div class="shape s-ring" aria-hidden="true"></div>
+<div class="shape s-tri" aria-hidden="true"></div>
+<div class="shape s-sq" aria-hidden="true"></div>
+<div class="float-chip fc1" aria-hidden="true"><i style="background:#6db33f"></i>Spring Boot + Spring AI</div>
+<div class="float-chip fc2" aria-hidden="true"><i style="background:#43b02a"></i>Selenium + TestNG</div>
+<div class="float-chip fc3" aria-hidden="true"><i style="background:#61dafb"></i>React.js · MySQL</div>
+<div class="photo-card">
+<img src="assets/hari-gowri-gari.jpg" alt="Portrait of Hari Gowri Gari" width="460" height="460">
+<div class="photo-cap"><span><b>Hari Gowri Gari</b><small>Java Full Stack · QA Automation</small></span><span class="open">● Open to work</span></div>
+</div>
+</div>
+</div>
+</main>
+
+<div class="marquee" aria-hidden="true"><div class="track" id="track"><span>Core Java</span><b>✦</b><span>Spring Boot</span><b>✦</b><span>Spring AI</span><b>✦</b><span>React.js</span><b>✦</b><span>Selenium WebDriver</span><b>✦</b><span>TestNG</span><b>✦</b><span>MySQL</span><b>✦</b><span>Manual Testing</span><b>✦</b></div></div>
+
+<main class="wrap">
+
+<section id="about">
+<p class="eyebrow reveal">About Me</p>
+<h2 class="reveal">Developer mindset.<br>Tester discipline. AI edge.</h2>
+<p class="sub reveal">Most freshers bring one side of the software lifecycle. I bring the complete loop — design the database, build the backend and interface, add an AI assistant, then write test cases and automate them so defects are caught before users ever see them. My two flagship projects below prove both halves.</p>
+<div class="pillars">
+<article class="card reveal">
+<div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div>
+<h3>I Build It</h3>
+<p>Advanced Java full-stack development — Spring Boot services, Hibernate data layer, JWT-secured REST APIs, Spring AI chatbots and responsive React frontends over MySQL.</p>
+<ul class="check">
+<li>Core Java, JDBC, JSP &amp; Servlets</li>
+<li>Spring Boot, Spring AI, Hibernate, REST APIs</li>
+<li>React.js, JavaScript, HTML &amp; CSS</li>
+<li>MySQL schema design, SQL &amp; CRUD</li>
+</ul></article>
+<article class="card reveal">
+<div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11.5 11 13.5 15 9.5"/></svg></div>
+<h3>I Verify It</h3>
+<p>Manual and automation testing across the full SDLC/STLC — structured test design, defect life cycle, API validation and maintainable Selenium frameworks written in Java.</p>
+<ul class="check">
+<li>Selenium WebDriver with Java &amp; TestNG</li>
+<li>Page Object Model &amp; data-driven testing</li>
+<li>Postman &amp; REST Assured API testing</li>
+<li>Functional, smoke, sanity &amp; regression</li>
+</ul></article>
+</div>
+</section>
+
+<section id="skills">
+<p class="eyebrow reveal">Technical Skills</p>
+<h2 class="reveal">My complete toolkit</h2>
+<p class="sub reveal">Every skill from my resume, grouped clearly — from Core Java to the bug life cycle. Filter by development, testing, or tools &amp; process.</p>
+<div class="filters reveal" role="group" aria-label="Filter skills">
+<button class="fbtn active" data-f="all">All Skills</button>
+<button class="fbtn" data-f="dev">Development</button>
+<button class="fbtn" data-f="test">Testing</button>
+<button class="fbtn" data-f="tools">Tools &amp; Process</button>
+</div>
+<div class="skill-grid">
+<article class="skill reveal" data-cat="dev"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 8h1a4 4 0 0 1 0 8h-1"/><path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z"/><line x1="6" y1="1" x2="6" y2="4"/><line x1="10" y1="1" x2="10" y2="4"/><line x1="14" y1="1" x2="14" y2="4"/></svg></div>
+<h3>Languages</h3><p>The foundation of everything I build and automate.</p>
+<div class="tags"><span class="tag hot">Core Java</span><span class="tag hot">JavaScript</span></div></article>
+
+<article class="skill reveal" data-cat="dev"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="3"/><ellipse cx="12" cy="12" rx="10" ry="4.2"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(120 12 12)"/></svg></div>
+<h3>Frontend</h3><p>Responsive, component-based user interfaces.</p>
+<div class="tags"><span class="tag hot">React.js</span><span class="tag">HTML</span><span class="tag">CSS</span></div></article>
+
+<article class="skill reveal" data-cat="dev"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="8" rx="2"/><rect x="2" y="14" width="20" height="8" rx="2"/><line x1="6" y1="6" x2="6.01" y2="6"/><line x1="6" y1="18" x2="6.01" y2="18"/></svg></div>
+<h3>Backend &amp; Frameworks</h3><p>Java server-side engineering, classic to AI-powered.</p>
+<div class="tags"><span class="tag">JDBC</span><span class="tag">JSP</span><span class="tag">Servlets</span><span class="tag hot">Hibernate</span><span class="tag">Spring</span><span class="tag hot">Spring Boot</span><span class="tag hot">Spring AI</span></div></article>
+
+<article class="skill reveal" data-cat="dev"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg></div>
+<h3>Database</h3><p>Relational design, queries and data validation.</p>
+<div class="tags"><span class="tag hot">MySQL</span><span class="tag hot">SQL</span></div></article>
+
+<article class="skill reveal" data-cat="dev test"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div>
+<h3>APIs &amp; Security</h3><p>Building and verifying REST services end to end.</p>
+<div class="tags"><span class="tag hot">REST APIs</span><span class="tag">JSON</span><span class="tag">JWT</span><span class="tag hot">Postman</span><span class="tag hot">REST Assured</span></div></article>
+
+<article class="skill reveal" data-cat="test"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6"/><path d="M10 3v6L4.5 19a2 2 0 0 0 1.8 3h11.4a2 2 0 0 0 1.8-3L14 9V3"/><path d="M7 15h10"/></svg></div>
+<h3>Manual Testing</h3><p>Structured QA across the full testing lifecycle.</p>
+<div class="tags"><span class="tag hot">Manual Testing</span><span class="tag">SDLC</span><span class="tag">STLC</span><span class="tag">Functional</span><span class="tag">Smoke</span><span class="tag">Sanity</span><span class="tag">Regression</span><span class="tag">Test Case Design</span><span class="tag">Bug Life Cycle</span></div></article>
+
+<article class="skill reveal" data-cat="test"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="12" cy="3" r="1"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg></div>
+<h3>Automation Testing</h3><p>Maintainable browser automation written in Java.</p>
+<div class="tags"><span class="tag hot">Selenium WebDriver</span><span class="tag hot">Java</span><span class="tag hot">TestNG</span><span class="tag">Page Object Model</span><span class="tag">Data-Driven Testing</span><span class="tag">Maven</span></div></article>
+
+<article class="skill reveal" data-cat="tools"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg></div>
+<h3>Agile &amp; Process</h3><p>How I plan, track and deliver work in a team.</p>
+<div class="tags"><span class="tag hot">Agile</span><span class="tag hot">Scrum</span><span class="tag">Jira</span></div></article>
+
+<article class="skill reveal" data-cat="tools"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4.5 4.5 0 0 0-6 6L3 18l3 3 5.7-5.7a4.5 4.5 0 0 0 6-6L14 13l-3-3 3.7-3.7z"/></svg></div>
+<h3>Tools</h3><p>Daily-driver IDEs, version control and servers.</p>
+<div class="tags"><span class="tag">Eclipse</span><span class="tag">VS Code</span><span class="tag hot">Git</span><span class="tag hot">GitHub</span><span class="tag">Apache Tomcat</span></div></article>
+</div>
+
+<div class="bars reveal"><h3>Core strength areas</h3>
+<div class="bar-row"><span>Java &amp; Spring Boot</span><div class="bar"><i data-w="90" style="width:90%"></i></div><span>90%</span></div>
+<div class="bar-row"><span>Selenium + TestNG</span><div class="bar"><i data-w="88" style="width:88%"></i></div><span>88%</span></div>
+<div class="bar-row"><span>Manual Testing</span><div class="bar"><i data-w="90" style="width:90%"></i></div><span>90%</span></div>
+<div class="bar-row"><span>React.js &amp; JavaScript</span><div class="bar"><i data-w="82" style="width:82%"></i></div><span>82%</span></div>
+<div class="bar-row"><span>MySQL &amp; SQL</span><div class="bar"><i data-w="85" style="width:85%"></i></div><span>85%</span></div>
+<div class="bar-row"><span>Spring AI &amp; REST APIs</span><div class="bar"><i data-w="80" style="width:80%"></i></div><span>80%</span></div>
+</div>
+</section>
+
+
+<section id="services">
+<p class="eyebrow reveal">What I Do</p>
+<h2 class="reveal">Services I bring to a team</h2>
+<p class="sub reveal">Four ways I can contribute from day one — building features, automating quality, testing manually, and verifying APIs.</p>
+<div class="svc-grid">
+<article class="svc reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></div><h3>Java Full Stack</h3><p>Spring Boot + Spring AI backends, Hibernate, MySQL and React.js frontends with JWT-secured REST APIs.</p></article>
+<article class="svc reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="2"/><path d="M12 8V4"/><circle cx="9" cy="14" r="1"/><circle cx="15" cy="14" r="1"/><path d="M9 18h6"/></svg></div><h3>Automation Testing</h3><p>Selenium WebDriver with Java, TestNG, Page Object Model, data-driven tests and Maven builds.</p></article>
+<article class="svc reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 11.5 11 13.5 15 9.5"/></svg></div><h3>Manual Testing</h3><p>SDLC/STLC, test case design, functional, smoke, sanity and regression testing, bug life cycle in Jira.</p></article>
+<article class="svc reveal"><div class="icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg></div><h3>API Testing</h3><p>REST API validation with Postman collections and REST Assured — status, schema, auth and data checks.</p></article>
+</div>
+<div class="achieve reveal" aria-label="Achievements">
+<div><b><span class="count" data-to="159">159</span></b><span>Manual Test Cases Written</span></div>
+<div><b><span class="count" data-to="58">58</span>+</b><span>Automated UI + API Tests</span></div>
+<div><b><span class="count" data-to="2">2</span></b><span>Advanced AI Platforms Built &amp; Tested</span></div>
+<div><b><span class="count" data-to="9">9</span></b><span>Skill Groups — Build to Test</span></div>
+</div>
+</section>
+
+<section id="projects">
+<p class="eyebrow reveal">Featured Projects · 2 Advanced AI Platforms</p>
+<h2 class="reveal">Built it. Tested it.<br>Added AI to it.</h2>
+<p class="sub reveal">Two complete, advanced products — each one designed, developed and verified by me end to end: Spring Boot + Spring AI backends, React frontends, MySQL data, JWT security, and a full manual + automation test pack behind every feature.</p>
+
+<!-- TestPilot AI -->
+<article class="project tilt reveal">
+<div class="visual v-test" aria-hidden="true"><div class="mock">
+<div class="mock-head"><b>TestPilot AI</b><span class="pill-sm">QA Dashboard</span></div>
+<div class="search">Ask TestPilot AI: “Generate test cases for login…”</div>
+<div class="mini-bars"><i style="width:92%"></i><i style="width:74%"></i><i style="width:58%"></i></div>
+<div class="row"><span class="thumb" style="background:#e8f8ee;color:#15803d">✓</span><span><b>Test Cases Passed</b><small>Functional · Smoke · Regression</small></span><span class="price">92%</span></div>
+<div class="row"><span class="thumb" style="background:#ffeef2;color:#c81e6d">BUG</span><span><b>Open Defects</b><small>Full bug life cycle tracked</small></span><span class="price">Tracked</span></div>
+<div class="row"><span class="thumb" style="background:#eef4ff;color:#1d5fd6">AI</span><span><b>AI Severity Suggestion</b><small>Spring AI chatbot</small></span><span class="price">Live</span></div>
+<div class="mock-btn">Generate AI Test Scenarios →</div>
+</div></div>
+<div class="body">
+<p class="kicker">Advanced · AI + Full-Stack + QA Platform</p>
+<h3>TestPilot AI<span class="new-badge">FLAGSHIP</span></h3>
+<p><strong>AI-Powered Test Management &amp; Bug Tracking Platform.</strong> A complete QA product that combines both of my strengths: manage projects, test cases and defects, run an Agile sprint board, read QA analytics — and ask the Spring AI chatbot to generate test scenarios and suggest bug severity.</p>
+<div class="metrics">
+<div class="metric"><b><span class="count" data-to="85">85</span></b><span>Manual Test Cases</span></div>
+<div class="metric"><b><span class="count" data-to="22">22</span></b><span>Selenium / TestNG Methods</span></div>
+<div class="metric"><b><span class="count" data-to="36">36</span></b><span>REST Assured API Tests</span></div>
+</div>
+<ul class="feat">
+<li>JWT login with roles — Admin, QA Lead, Tester, Developer</li>
+<li>Projects, test cases &amp; defects with CRUD, search &amp; filters</li>
+<li>Spring AI chatbot — “Ask TestPilot AI”</li>
+<li>Agile / Jira-style sprint board</li>
+<li>QA reports &amp; analytics dashboard</li>
+<li>Bug life cycle &amp; execution history</li>
+<li>Pagination, sorting &amp; global search</li>
+<li>Postman collection + manual test plan &amp; RTM</li>
+</ul>
+<div class="flow" aria-label="Architecture"><span>React.js</span><i>→</i><span>Spring Boot REST API</span><i>→</i><span>Spring AI</span><i>→</i><span>Hibernate</span><i>→</i><span>MySQL</span></div>
+<div class="tags"><span class="tag hot">Java</span><span class="tag hot">Spring Boot</span><span class="tag hot">Spring AI</span><span class="tag">Hibernate</span><span class="tag">MySQL</span><span class="tag hot">React.js</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">JWT</span><span class="tag">Selenium</span><span class="tag">TestNG</span><span class="tag">REST Assured</span><span class="tag">Postman</span></div>
+<p class="note">Happy to demo the full platform and walk through the code and test framework in an interview.</p><div class="cta"><button class="btn btn-p proj-open" type="button" data-proj="testpilot">View Full Details</button></div>
+</div></article>
+
+<!-- HireTrack AI -->
+<article class="project flip tilt reveal">
+<div class="visual v-hire" aria-hidden="true"><div class="mock">
+<div class="mock-head"><b>HireTrack AI</b><span class="pill-sm">Skill Match 86%</span></div>
+<div class="search">AI Career Assistant: “Plan my 7-day prep…”</div>
+<div class="kanban">
+<div>Saved<span>Java Developer</span><span>QA Tester</span></div>
+<div>Applied<span>Spring Boot Dev</span></div>
+<div>Interview<span>Selenium QA</span></div>
+</div>
+<div class="row"><span class="thumb" style="background:#fff4d6;color:#b45309">Q&amp;A</span><span><b>Mock Tests</b><small>Java · Spring Boot · Selenium · SQL</small></span><span class="price">Timed</span></div>
+<div class="row"><span class="thumb" style="background:#e8f8ee;color:#15803d">✓</span><span><b>Walk-in Tracker</b><small>Drives + documents checklist</small></span><span class="price">Ready</span></div>
+<div class="mock-btn">Improve My Resume Match →</div>
+</div></div>
+<div class="body">
+<p class="kicker">Advanced · AI + Full-Stack + Careers</p>
+<h3>HireTrack AI<span class="new-badge">FLAGSHIP</span></h3>
+<p><strong>AI-Powered Job Readiness &amp; Application Tracker for Freshers.</strong> The tool I needed as a fresher in the Indian job market — track jobs and applications, measure resume skill-match, practise mock tests, follow walk-in drives, and get guidance from a Spring AI career-assistant chatbot.</p>
+<div class="metrics">
+<div class="metric"><b><span class="count" data-to="74">74</span></b><span>Manual Test Cases</span></div>
+<div class="metric"><b>POM</b><span>Selenium + TestNG Framework</span></div>
+<div class="metric"><b>API</b><span>REST Assured + Postman</span></div>
+</div>
+<ul class="feat">
+<li>JWT login with roles — Candidate, Recruiter, Admin</li>
+<li>Job listings with search, filters &amp; pagination</li>
+<li>Application pipeline: Saved → Applied → Interview → Offer</li>
+<li>Resume skill-match score &amp; missing-skills guidance</li>
+<li>Spring AI career-assistant chatbot</li>
+<li>Mock tests — Java, Spring Boot, Selenium, SQL, Aptitude</li>
+<li>Walk-in drive tracker with documents checklist</li>
+<li>Reports, dashboard analytics &amp; RTM</li>
+</ul>
+<div class="flow" aria-label="Architecture"><span>React.js</span><i>→</i><span>Spring Boot REST API</span><i>→</i><span>Spring AI</span><i>→</i><span>Hibernate</span><i>→</i><span>MySQL</span></div>
+<div class="tags"><span class="tag hot">Java</span><span class="tag hot">Spring Boot</span><span class="tag hot">Spring AI</span><span class="tag">Hibernate</span><span class="tag">MySQL</span><span class="tag hot">React.js</span><span class="tag">JavaScript</span><span class="tag">HTML/CSS</span><span class="tag">JWT</span><span class="tag">Selenium</span><span class="tag">TestNG</span><span class="tag">REST Assured</span><span class="tag">Postman</span></div>
+<p class="note">Happy to demo the full platform and explain the architecture in an interview.</p><div class="cta"><button class="btn btn-p proj-open" type="button" data-proj="hiretrack">View Full Details</button></div>
+</div></article>
+</section>
+
+<section id="journey">
+<p class="eyebrow reveal">Experience</p>
+<h2 class="reveal">Internship &amp; training</h2>
+<div class="timeline"><div class="t-item reveal"><article class="card t-card">
+<p class="when">Internship</p>
+<h3>Full Stack Developer Intern</h3>
+<p class="org">TAP Academy</p>
+<p style="margin-top:10px">Hands-on full-stack development training and project work — Core Java, JDBC, Servlets and JSP, moving to Hibernate and Spring Boot with REST APIs over JSON, HTML/CSS frontends, MySQL CRUD and SQL, structured around MVC architecture, with manual and automation testing practice throughout.</p>
+<div class="tags"><span class="tag hot">Core Java</span><span class="tag">JDBC</span><span class="tag">Servlets</span><span class="tag">JSP</span><span class="tag">Hibernate</span><span class="tag hot">Spring Boot</span><span class="tag">REST APIs / JSON</span><span class="tag">HTML/CSS</span><span class="tag">MySQL</span><span class="tag">MVC</span></div>
+</article></div></div>
+
+<h2 class="reveal" style="margin-top:58px">Testing, covered end to end</h2>
+<p class="sub reveal">From the first smoke check to full regression — the test types I practise across both flagship projects.</p>
+<div class="test-types reveal">
+<span>Functional Testing</span><span>Smoke Testing</span><span>Sanity Testing</span><span>Regression Testing</span><span>Retesting</span><span>Exploratory Testing</span><span>UI Automation</span><span>API Testing</span><span>Database Validation</span>
+</div>
+</section>
+
+<section id="education">
+<p class="eyebrow reveal">Education · Where I Studied</p>
+<h2 class="reveal">My education journey</h2>
+<div class="timeline">
+<div class="t-item edu reveal"><article class="card t-card">
+<p class="when">2022 — 2026 · B.Tech</p>
+<h3>B.Tech, Artificial Intelligence &amp; Data Science</h3>
+<p class="org">Annamacharya Institute of Technology and Sciences, Tirupati</p>
+<p style="margin-top:10px">Engineering degree in Artificial Intelligence and Data Science — the foundation behind my interest in building intelligent, well-tested software, from Java backends and Spring AI applications to data-aware product design.</p>
+<div class="tags"><span class="tag hot">Artificial Intelligence</span><span class="tag hot">Data Science</span><span class="tag">Software Development</span><span class="tag">Spring AI</span></div>
+</article></div>
+<div class="t-item edu reveal"><article class="card t-card">
+<p class="when">Intermediate</p>
+<h3>Intermediate Education</h3>
+<p class="org">Siddhartha Junior College</p>
+<p style="margin-top:10px">Pre-university education completed before joining my B.Tech in Artificial Intelligence &amp; Data Science.</p>
+</article></div>
+<div class="t-item edu reveal"><article class="card t-card">
+<p class="when">Schooling</p>
+<h3>School Education</h3>
+<p class="org">Abhyudaya English Medium School</p>
+<p style="margin-top:10px">Schooling completed at Abhyudaya English Medium School — where my interest in computers and problem-solving began.</p>
+</article></div>
+</div>
+</section>
+
+<section id="contact" style="padding-bottom:22px">
+<div class="contact reveal">
+<div class="c-head">
+<img src="assets/hari-gowri-gari.jpg" alt="Portrait of Hari Gowri Gari">
+<div>
+<p class="eyebrow" style="color:#a5f3fc">Get In Touch</p>
+<h2 style="margin-bottom:0">Let’s build something<br>that works — and prove it.</h2>
+</div>
+</div>
+<p style="margin-top:22px">I’m actively looking for fresher opportunities as a <strong>Java Full Stack Developer</strong>, <strong>Selenium Automation Tester</strong> or <strong>QA / Manual Tester</strong>. I’m based in Bengaluru, can join immediately, and I’m willing to relocate anywhere for the right role.</p>
+<div class="c-actions">
+<a class="btn btn-w" href="mailto:gowrigariaravind@gmail.com?subject=Opportunity%20for%20Hari%20Gowri%20Gari">✉ Email Me</a>
+<button class="btn btn-o" id="copyEmail" type="button">Copy Email Address</button>
+<a class="btn btn-o" href="https://www.linkedin.com/in/gowrigarihari3032/" target="_blank" rel="noopener">Connect on LinkedIn ↗</a>
+</div>
+
+<form class="c-form" id="contactForm">
+<label>Your Name<input name="name" type="text" placeholder="Your name" required></label>
+<label>Your Email<input name="email" type="email" placeholder="you@company.com" required></label>
+<label class="full">Message<textarea name="message" rows="4" placeholder="Hi Hari, we have an opening for…" required></textarea></label>
+<div class="full"><button class="btn btn-w" type="submit">Send via Email ✉</button></div>
+</form>
+<div class="c-grid">
+<a href="mailto:gowrigariaravind@gmail.com"><small>Email</small><b>gowrigariaravind@gmail.com</b></a>
+<a href="https://www.linkedin.com/in/gowrigarihari3032/" target="_blank" rel="noopener"><small>LinkedIn</small><b>linkedin.com/in/gowrigarihari3032</b></a>
+<a href="https://github.com/hari3032" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/hari3032</b></a>
+</div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap foot">
+<span><strong style="color:var(--ink)">Hari Gowri Gari</strong> · Java Full Stack Developer &amp; QA Automation Tester</span>
+<span>Bengaluru, India · Immediate joiner · Open to relocation</span>
+</div></footer>
+
+
+<dialog id="projModal" aria-labelledby="modalTitle"><div class="modal-in">
+<button class="icon-btn modal-close" id="modalClose" type="button" aria-label="Close details">✕</button>
+<p class="kicker" id="modalKicker"></p><h3 id="modalTitle"></h3><p id="modalDesc"></p>
+<div class="metrics" id="modalMetrics"></div>
+<ul class="feat" id="modalFeat" style="grid-template-columns:1fr"></ul>
+<div class="tags" id="modalTags"></div>
+<div class="cta"><a class="btn btn-p" href="mailto:gowrigariaravind@gmail.com?subject=Project%20discussion%20with%20Hari%20Gowri%20Gari">Discuss This Project ✉</a></div>
+</div></dialog>
+<button id="toTop" aria-label="Back to top">↑</button>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+var hasAnime=typeof anime!=="undefined";
+
+/* marquee content (duplicated for a seamless loop) */
+var skills=["Core Java","Spring Boot","Spring AI","React.js","Selenium WebDriver","TestNG","MySQL","REST APIs","Page Object Model","Hibernate","Manual Testing","Postman","REST Assured","Maven","Git & GitHub","Agile / Scrum","TestPilot AI","HireTrack AI"];
+var mh=skills.map(function(s){return "<span>"+s+"</span><b>✦</b>"}).join("");
+document.getElementById("track").innerHTML=mh+mh;
+
+/* typing roles */
+var roles=["Java Full Stack Developer","QA Automation Tester","Selenium with Java Tester","Spring Boot + Spring AI Developer","Manual Testing Engineer"];
+var typed=document.getElementById("typed");
+if(!reduced){
+  var ri=0,ci=roles[0].length,del=true;
+  (function tick(){
+    var w=roles[ri];
+    if(!del){ci++;if(ci>=w.length){ci=w.length;del=true;typed.textContent=w;return setTimeout(tick,2100);}}
+    else{ci--;if(ci<=0){ci=0;del=false;ri=(ri+1)%roles.length;}}
+    typed.textContent=roles[ri].slice(0,ci)||"\u00a0";
+    setTimeout(tick,del?36:70);
+  })();
+}
+
+/* Anime.js entrance + floating motion.
+   Content is visible by default in CSS; every animation here is an
+   enhancement that ends at full opacity, so no-JS, a CDN failure or a
+   full-page capture always shows the complete page. */
+if(hasAnime&&!reduced){
+  anime({targets:".hero-anim",opacity:[0,1],translateY:[36,0],delay:anime.stagger(110),duration:950,easing:"easeOutExpo",
+    complete:function(){document.querySelectorAll(".hero-anim").forEach(function(e){e.style.opacity=1;e.style.transform="";});}});
+  anime({targets:"#photoWrap",opacity:[0,1],translateX:[60,0],rotate:[2,0],duration:1200,delay:250,easing:"easeOutExpo",
+    complete:function(){var p=document.getElementById("photoWrap");p.style.opacity=1;p.style.transform="";}});
+  anime({targets:".float-chip",translateY:[-9,9],direction:"alternate",loop:true,duration:2100,easing:"easeInOutSine",delay:anime.stagger(320)});
+  anime({targets:".s-ring",translateY:[-14,14],direction:"alternate",loop:true,duration:4200,easing:"easeInOutSine"});
+  anime({targets:".s-tri",translateY:[10,-16],rotate:[-12,16],direction:"alternate",loop:true,duration:3400,easing:"easeInOutSine"});
+  anime({targets:".s-sq",translateY:[-12,12],rotate:90,direction:"alternate",loop:true,duration:3800,easing:"easeInOutSine"});
+  anime({targets:".mock",translateY:[-8,8],direction:"alternate",loop:true,duration:2800,easing:"easeInOutSine",delay:anime.stagger(260)});
+  anime({targets:".orb",translateY:[-30,30],translateX:[-18,18],direction:"alternate",loop:true,duration:9000,easing:"easeInOutSine",delay:anime.stagger(1400)});
+}
+
+/* counters — final values are already in the HTML */
+function count(el){
+  var to=+el.getAttribute("data-to");
+  if(reduced||!hasAnime){el.textContent=to;return;}
+  var o={v:0};
+  anime({targets:o,v:to,round:1,duration:1600,easing:"easeOutExpo",
+    update:function(){el.textContent=o.v;},
+    complete:function(){el.textContent=to;}});
+}
+var counted=new WeakSet();
+function countIn(root){root.querySelectorAll(".count").forEach(function(el){if(!counted.has(el)){counted.add(el);count(el);}});}
+
+/* scroll reveal (enhancement only — nothing starts hidden) */
+var els=document.querySelectorAll(".reveal");
+function revealEl(el){
+  if(el.classList.contains("in"))return;
+  el.classList.add("in");el.style.opacity=1;
+  countIn(el);
+  if(hasAnime&&!reduced){
+    anime({targets:el,opacity:[0.45,1],translateY:[30,0],duration:750,easing:"easeOutExpo",
+      complete:function(){el.style.opacity=1;el.style.transform="";}});
+  }
+  el.querySelectorAll(".bar i").forEach(function(b){
+    var w=b.getAttribute("data-w")+"%";
+    if(hasAnime&&!reduced)anime({targets:b,width:["0%",w],duration:1300,easing:"easeOutExpo",
+      complete:function(){b.style.width=w;}});
+    else b.style.width=w;
+  });
+}
+countIn(document.querySelector(".hero"));
+if(reduced||!("IntersectionObserver" in window)){
+  els.forEach(revealEl);
+}else{
+  var io=new IntersectionObserver(function(es){es.forEach(function(en){
+    if(en.isIntersecting){io.unobserve(en.target);revealEl(en.target);}
+  });},{threshold:0,rootMargin:"0px 0px 120px 0px"});
+  els.forEach(function(e){
+    var r=e.getBoundingClientRect();
+    if(r.top<window.innerHeight+120&&r.bottom>0)revealEl(e);
+    else io.observe(e);
+  });
+}
+/* safety net: everything ends fully visible with final values */
+setTimeout(function(){
+  document.querySelectorAll(".reveal,.hero-anim,#photoWrap").forEach(function(e){e.style.opacity=1;});
+  document.querySelectorAll(".bar i").forEach(function(b){
+    if(!b.style.width||b.style.width==="0%")b.style.width=b.getAttribute("data-w")+"%";});
+  document.querySelectorAll(".count").forEach(function(el){el.textContent=el.getAttribute("data-to");});
+},2600);
+
+/* particle network background */
+var cv=document.getElementById("bgCanvas"),ctx=cv.getContext("2d"),pts=[];
+function size(){cv.width=window.innerWidth;cv.height=window.innerHeight;}
+size();window.addEventListener("resize",size);
+var N=Math.min(70,Math.floor(window.innerWidth/18));
+for(var i=0;i<N;i++)pts.push({x:Math.random()*window.innerWidth,y:Math.random()*window.innerHeight,
+  vx:(Math.random()-.5)*.35,vy:(Math.random()-.5)*.35,r:Math.random()*2+0.6});
+var colors=["45,212,191","59,130,246","168,85,247","236,72,153"];
+(function draw(){
+  ctx.clearRect(0,0,cv.width,cv.height);
+  pts.forEach(function(p,idx){
+    if(!reduced){p.x+=p.vx;p.y+=p.vy;
+      if(p.x<0||p.x>cv.width)p.vx*=-1;
+      if(p.y<0||p.y>cv.height)p.vy*=-1;}
+    ctx.beginPath();ctx.arc(p.x,p.y,p.r,0,7);
+    ctx.fillStyle="rgba("+colors[idx%4]+",.55)";ctx.fill();
+  });
+  for(var a=0;a<pts.length;a++)for(var b=a+1;b<pts.length;b++){
+    var dx=pts[a].x-pts[b].x,dy=pts[a].y-pts[b].y,d=dx*dx+dy*dy;
+    if(d<11000){ctx.beginPath();ctx.moveTo(pts[a].x,pts[a].y);ctx.lineTo(pts[b].x,pts[b].y);
+      ctx.strokeStyle="rgba(96,140,230,"+(0.16-d/70000)+")";ctx.stroke();}
+  }
+  if(!reduced)requestAnimationFrame(draw);
+})();
+
+/* skill filters */
+var btns=document.querySelectorAll(".filters .fbtn"),items=document.querySelectorAll(".skill");
+btns.forEach(function(btn){btn.addEventListener("click",function(){
+  btns.forEach(function(b){b.classList.remove("active");});
+  btn.classList.add("active");
+  var f=btn.getAttribute("data-f"),shown=[];
+  items.forEach(function(it){
+    var show=f==="all"||it.getAttribute("data-cat").split(" ").indexOf(f)>-1;
+    it.classList.toggle("hide",!show);
+    if(show){it.classList.add("in");it.style.opacity=1;shown.push(it);}
+  });
+  if(hasAnime&&!reduced&&shown.length)
+    anime({targets:shown,opacity:[0.4,1],translateY:[22,0],delay:anime.stagger(70),duration:550,easing:"easeOutExpo",
+      complete:function(){shown.forEach(function(e){e.style.opacity=1;e.style.transform="";});}});
+});});
+
+/* 3D tilt on project cards (fine pointers only) */
+if(!reduced&&window.matchMedia("(hover:hover) and (pointer:fine)").matches){
+  document.querySelectorAll(".tilt").forEach(function(c){
+    c.addEventListener("pointermove",function(e){
+      var r=c.getBoundingClientRect();
+      var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+      c.style.transform="perspective(1500px) rotateY("+(x*3)+"deg) rotateX("+(-y*3)+"deg)";
+    });
+    c.addEventListener("pointerleave",function(){c.style.transform="";});
+  });
+}
+
+/* scroll progress / back to top / copy email toast */
+var prog=document.getElementById("progress"),toTop=document.getElementById("toTop");
+function onScroll(){
+  var h=document.documentElement,m=h.scrollHeight-h.clientHeight;
+  prog.style.width=(m>0?h.scrollTop/m*100:0)+"%";
+  toTop.classList.toggle("show",h.scrollTop>700);
+}
+window.addEventListener("scroll",onScroll,{passive:true});onScroll();
+toTop.onclick=function(){window.scrollTo({top:0,behavior:reduced?"auto":"smooth"});};
+var toast=document.getElementById("toast"),tt;
+function showToast(m){toast.textContent=m;toast.classList.add("show");clearTimeout(tt);
+  tt=setTimeout(function(){toast.classList.remove("show");},2600);}
+document.getElementById("copyEmail").onclick=function(){
+  var email="gowrigariaravind@gmail.com";
+  function fb(){var ta=document.createElement("textarea");ta.value=email;
+    ta.style.cssText="position:fixed;opacity:0";document.body.appendChild(ta);ta.select();
+    try{document.execCommand("copy");showToast("✓ Email copied: "+email);}
+    catch(e){showToast(email);}
+    ta.remove();}
+  if(navigator.clipboard&&navigator.clipboard.writeText)
+    navigator.clipboard.writeText(email).then(function(){showToast("✓ Email copied: "+email);},fb);
+  else fb();
+};
+})();
+</script>
+
+<script>
+(function(){"use strict";
+var reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+/* resume intro: splits open from the middle */
+var intro=document.getElementById("intro"),opened=false,timer=null;
+function openIntro(){
+  if(opened||!intro)return;opened=true;clearTimeout(timer);
+  intro.classList.add("open");
+  setTimeout(function(){intro.classList.add("gone");},reduced?0:1250);
+}
+function showIntro(){
+  if(!intro)return;opened=false;
+  intro.classList.remove("gone");
+  requestAnimationFrame(function(){requestAnimationFrame(function(){intro.classList.remove("open");});});
+  clearTimeout(timer);timer=setTimeout(openIntro,5200);
+}
+if(reduced){if(intro)intro.classList.add("gone");}
+else{timer=setTimeout(openIntro,2600);}
+document.getElementById("openPortfolio").addEventListener("click",openIntro);
+document.getElementById("skipIntro").addEventListener("click",openIntro);
+intro.addEventListener("click",function(e){if(e.target===intro||e.target.classList.contains("intro-bg"))openIntro();});
+var vr=document.getElementById("viewResume");
+if(vr)vr.addEventListener("click",function(){window.scrollTo({top:0});showIntro();});
+/* safety: never trap the visitor */
+setTimeout(function(){if(intro&&!intro.classList.contains("gone"))openIntro();},9000);
+
+/* themes: 6 colours + dark / white (this visit) */
+var root=document.documentElement;
+var panel=document.getElementById("themePanel"),tBtn=document.getElementById("themeBtn");
+function syncMode(){
+  var dark=root.getAttribute("data-mode")==="dark"||
+    (!root.getAttribute("data-mode")&&window.matchMedia("(prefers-color-scheme: dark)").matches);
+  document.querySelectorAll(".mode-btn").forEach(function(b){
+    b.classList.toggle("active",(b.getAttribute("data-mode")==="dark")===dark);});
+}
+tBtn.addEventListener("click",function(e){
+  e.stopPropagation();
+  var show=panel.hidden;panel.hidden=!show;
+  tBtn.setAttribute("aria-expanded",show?"true":"false");syncMode();
+});
+document.addEventListener("click",function(e){
+  if(!panel.hidden&&!panel.contains(e.target)){panel.hidden=true;tBtn.setAttribute("aria-expanded","false");}
+});
+document.querySelectorAll(".swatch").forEach(function(b){
+  b.addEventListener("click",function(){
+    root.setAttribute("data-color",b.getAttribute("data-color"));
+    document.querySelectorAll(".swatch").forEach(function(x){x.classList.toggle("active",x===b);});
+  });
+});
+document.querySelectorAll(".mode-btn").forEach(function(b){
+  b.addEventListener("click",function(){root.setAttribute("data-mode",b.getAttribute("data-mode"));syncMode();});
+});
+syncMode();
+
+/* mobile menu */
+var mBtn=document.getElementById("menuBtn"),mNav=document.getElementById("mobileNav");
+mBtn.addEventListener("click",function(){
+  var open=mNav.classList.toggle("open");
+  mBtn.setAttribute("aria-expanded",open?"true":"false");
+});
+mNav.querySelectorAll("a").forEach(function(a){a.addEventListener("click",function(){mNav.classList.remove("open");});});
+
+/* project detail modal */
+var DATA={
+testpilot:{k:"Advanced · AI + Full-Stack + QA Platform",t:"TestPilot AI",
+d:"AI-Powered Test Management & Bug Tracking Platform. Manage projects, test cases and defects, run an Agile sprint board, read QA analytics — and ask the Spring AI chatbot to generate test scenarios and suggest bug severity.",
+m:[["85","Manual Test Cases"],["22","Selenium / TestNG Methods"],["36","REST Assured API Tests"]],
+f:["JWT login with roles — Admin, QA Lead, Tester, Developer","Projects, test cases & defects with CRUD, search & filters","Spring AI chatbot — Ask TestPilot AI","Agile / Jira-style sprint board","QA reports & analytics dashboard","Bug life cycle & execution history","Pagination, sorting & global search","Postman collection + manual test plan & RTM"],
+tags:["Java","Spring Boot","Spring AI","Hibernate","MySQL","React.js","JWT","Selenium","TestNG","REST Assured","Postman"]},
+hiretrack:{k:"Advanced · AI + Full-Stack + Careers",t:"HireTrack AI",
+d:"AI-Powered Job Readiness & Application Tracker for Freshers. Track jobs and applications, measure resume skill-match, practise mock tests, follow walk-in drives, and get guidance from a Spring AI career-assistant chatbot.",
+m:[["74","Manual Test Cases"],["POM","Selenium + TestNG Framework"],["API","REST Assured + Postman"]],
+f:["JWT login with roles — Candidate, Recruiter, Admin","Job listings with search, filters & pagination","Application pipeline: Saved → Applied → Interview → Offer","Resume skill-match score & missing-skills guidance","Spring AI career-assistant chatbot","Mock tests — Java, Spring Boot, Selenium, SQL, Aptitude","Walk-in drive tracker with documents checklist","Reports, dashboard analytics & RTM"],
+tags:["Java","Spring Boot","Spring AI","Hibernate","MySQL","React.js","JWT","Selenium","TestNG","REST Assured","Postman"]}};
+var modal=document.getElementById("projModal");
+document.querySelectorAll(".proj-open").forEach(function(b){
+  b.addEventListener("click",function(){
+    var d=DATA[b.getAttribute("data-proj")];if(!d)return;
+    document.getElementById("modalKicker").textContent=d.k;
+    document.getElementById("modalTitle").textContent=d.t;
+    document.getElementById("modalDesc").textContent=d.d;
+    document.getElementById("modalMetrics").innerHTML=d.m.map(function(x){
+      return '<div class="metric"><b>'+x[0]+'</b><span>'+x[1]+'</span></div>';}).join("");
+    document.getElementById("modalFeat").innerHTML=d.f.map(function(x){return "<li>"+x+"</li>";}).join("");
+    document.getElementById("modalTags").innerHTML=d.tags.map(function(x){return '<span class="tag hot">'+x+"</span>";}).join("");
+    if(modal.showModal)modal.showModal();else modal.setAttribute("open","");
+  });
+});
+document.getElementById("modalClose").addEventListener("click",function(){modal.close();});
+modal.addEventListener("click",function(e){if(e.target===modal)modal.close();});
+
+/* contact form -> opens visitor's email client */
+document.getElementById("contactForm").addEventListener("submit",function(e){
+  e.preventDefault();
+  var f=new FormData(e.target);
+  var subject=encodeURIComponent("Opportunity for Hari Gowri Gari — from "+f.get("name"));
+  var body=encodeURIComponent(f.get("message")+"\n\n— "+f.get("name")+" ("+f.get("email")+")");
+  var a=document.createElement("a");a.href="mailto:gowrigariaravind@gmail.com?subject="+subject+"&body="+body;document.body.appendChild(a);a.click();a.remove();
+});
+})();
+</script>
+</body></html>
